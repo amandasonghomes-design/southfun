@@ -142,6 +142,12 @@ ul.rows li+li{border-top:1px dashed #f3dde1}
 .noresult{text-align:center;padding:30px 18px 26px}
 .noresult p{margin:6px 0 0;color:var(--dim);font-size:12.5px}
 
+
+.foodintro{text-align:center;color:var(--soft);font-size:12.8px;margin:4px 8px 2px}
+.areah{display:flex;align-items:center;gap:7px;margin:16px 0 2px}
+.areah h3{margin:0;font-size:14.5px;letter-spacing:.05em;white-space:nowrap}
+.areah .script{font-size:16px;color:var(--dim)}
+.tagpill{color:#fff;font-weight:700}
 footer{text-align:center;padding-top:8px}
 footer .fl{display:flex;justify-content:center;gap:8px}
 footer p{color:var(--dim);font-size:11.5px;margin:7px 0 0;line-height:1.7}
@@ -228,10 +234,28 @@ var DATA = {
     {area:"greater", category:"亲子", startsOn:"2026-12-23", title:"Hollywood 图书馆故事会", summary:"为 0–5 岁孩子读故事、唱歌并练习早期读写技能，可直接参加。", when:"12月23日周三 10:30–11am · 5151 Highway 165, Hollywood", source:"wknd.app", url:"https://wknd.app/r/3dcbns/storytime-at-st-pauls-hollywood-library"}
   ],
   life: [
-    {title:"Salted Melon 将入驻 Coleman", summary:"健康餐馆 Salted Melon 将在 835 Coleman Blvd. 开设南卡首店，主打冰沙、三明治、卷饼、碗餐与沙拉。", when:"2月底或3月初 · 835 Coleman Blvd.", source:"chsbusinessreport.com", url:"https://chsbusinessreport.com/stories/salted-melon-mount-pleasant-coleman-boulevard"},
-    {title:"Loong Yan 小笼包来到镇上", summary:"Loong Yan 在 341 Johnnie Dodds Blvd. 开业，有小笼包、粤式点心、担担面和扬州炒饭。", when:"11月4日剪彩 · Johnnie Dodds Blvd.", source:"meridianbusinessbrokers.com", url:"https://meridianbusinessbrokers.com/blog/the-dim-sum-you-used-to-cross-the-bridge-for-is-now-on-johnnie-dodds"},
-    {title:"Alteño 在 Cannon St. 开业", summary:"主厨 Johnny Curiel 的 Alteño 已在 89 Cannon 开业。", when:"11月12日 · 89 Cannon", source:"chandraruch.com", url:"https://chandraruch.com/blog/new-and-coming-soon-in-charleston"},
-    {title:"Quarter French 开业", summary:"这家全天营业的法式风味餐厅位于 40 Broad，原 Brown Dog Deli 店址，现已营业。", when:"40 Broad", source:"chandraruch.com", url:"https://chandraruch.com/blog/new-and-coming-soon-in-charleston"}
+    {area:"mountPleasant", tag:"新店", title:"Loong Yan 小笼包来到镇上", summary:"West Ashley 的 Chef Loong 姐妹店开到家门口：上海小笼包、粤式点心、担担面和扬州炒饭。注意它周一二休息，周三四只开晚餐。", when:"11月4日剪彩 · 341 Johnnie Dodds Blvd.", source:"meridianbusinessbrokers.com", url:"https://meridianbusinessbrokers.com/blog/the-dim-sum-you-used-to-cross-the-bridge-for-is-now-on-johnnie-dodds"},
+    {area:"mountPleasant", tag:"好玩", title:"Revolving Sushi Kingdom 回转寿司", summary:"Towne Centre 新开的回转寿司，传送带上跑着握寿司和卷物，还有日式炸鸡和饺子，看着盘子转圈就很开心。", when:"9月底开业 · 1594 Palmetto Grande Dr.", source:"danieltproperties.com", url:"https://danieltproperties.com/blog/which-errand-to-pair-with-each-of-mount-pleasants-new-restaurants"},
+    {area:"mountPleasant", tag:"甜品", title:"Paris Baguette 韩式烘焙咖啡", summary:"韩国人气烘焙连锁来到 Long Point Road，可颂、蛋糕和咖啡都很精致，是逛街歇脚的好地方。", when:"2026年2月开业 · 656-G Long Point Rd.", source:"6amcity.com", url:"https://6amcity.com/sc/charleston/things-to-do/new-coming-soon-restaurants-charleston-sc"},
+    {area:"mountPleasant", tag:"即将开", title:"Salted Melon 将入驻 Coleman", summary:"健康餐馆 Salted Melon 将在 Coleman Blvd. 开南卡首店：冰沙、三明治、卷饼、碗餐、沙拉，还有特色咖啡和茶。", when:"2027年春 · 835 Coleman Blvd.", source:"chsbusinessreport.com", url:"https://chsbusinessreport.com/stories/salted-melon-mount-pleasant-coleman-boulevard"},
+    {area:"mountPleasant", tag:"新店", title:"Nantucket's Meat & Fish Market", summary:"Moultrie Plaza 里的家族市场，肉铺加海鲜柜台，旁边还有砖炉披萨，买菜顺便吃一口。", when:"7月17日开业 · 616 Coleman Blvd.", source:"danieltproperties.com", url:"https://danieltproperties.com/blog/which-errand-to-pair-with-each-of-mount-pleasants-new-restaurants"},
+    {area:"charleston", tag:"fancy", title:"Bareo：饺子配日式刨冰", summary:"今年最可爱的 fancy 小店之一，菲律宾加日本街头风：手工饺子、饭团，还有高高一杯的芒果 kakigori 刨冰和抹茶无酒精鸡尾酒，还上了 Southern Living 年度新店榜。", when:"2月13日开业 · 73 Spring St.", source:"chshappenings.com", url:"https://www.chshappenings.com/p/dumplings-shaved-ice-and-a-side-of-fun"},
+    {area:"charleston", tag:"奶茶", title:"Vivi Bubble Tea 粉色奶茶屋", summary:"King Street 上的粉色奶茶店，黑糖珍珠奶茶、芋头奶茶、抹茶奶茶，还有盐酥鸡，逛街标配。", when:"357 King St. · 开到晚上9–10点", source:"queensbubble.com", url:"https://www.queensbubble.com/"},
+    {area:"charleston", tag:"新店", title:"Alteño 在 Cannon St. 开业", summary:"主厨 Johnny Curiel 的墨西哥餐厅 Alteño 已在 Cannon Street 开业。", when:"11月12日开业 · 89 Cannon St.", source:"chandraruch.com", url:"https://chandraruch.com/blog/new-and-coming-soon-in-charleston"},
+    {area:"charleston", tag:"fancy", title:"Quarter French 全天法式小馆", summary:"Broad Street 上全天营业的法式风味餐厅，原 Brown Dog Deli 店址，早午餐到晚餐都有。", when:"已开业 · 40 Broad St.", source:"chandraruch.com", url:"https://chandraruch.com/blog/new-and-coming-soon-in-charleston"},
+    {area:"westAshley", tag:"新店", title:"Bad Bambino 意大利小馆", summary:"36 个座位的意式小餐厅，L 形大吧台正对着厨房，10 月开始供应晚餐，氛围亲密又热闹。", when:"10月2日开业 · 1301 Ashley River Rd.", source:"fmlivingchs.com", url:"https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left"},
+    {area:"westAshley", tag:"fancy饮品", title:"The Volstad Room 鸡尾酒小酒馆", summary:"Avondale 的新鸡尾酒加小食酒馆，开在从前的 Voodoo Tiki Bar 店址，适合晚饭后小酌一杯 fancy 的。", when:"7月开业 · 15 Magnolia Rd., Avondale", source:"fmlivingchs.com", url:"https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left"},
+    {area:"westAshley", tag:"奶茶", title:"King Acai and Bubble Tea", summary:"Citadel Mall 一带的奶茶加 acai 碗小店，想喝珍珠又想吃得轻盈的时候正好。", when:"2070 Sam Rittenberg Blvd.", source:"meta.ai", url:"https://meta.ai?place_id=585099647289529"},
+    {area:"westAshley", tag:"老店新生", title:"Nirlep 印度餐厅装修归来", summary:"West Ashley 的印度老店装修两年多，9 月 15 日终于重开，老客人都在庆祝。", when:"9月15日重开 · 908 Savannah Hwy.", source:"fmlivingchs.com", url:"https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left"},
+    {area:"danielIsland", tag:"fancy", title:"The Kingstide 水边日落餐厅", summary:"Daniel Island 唯一的水边餐厅，两层楼大玻璃看着 Wando River，海鲜、龙虾意面和楼上露天吧台，日落时分最美。", when:"32 River Landing Dr.", source:"opentable.com", url:"https://www.opentable.com/r/the-kingstide-charleston?utm_source=blog_restaurant_specific_pages&utm_medium=Guide&utm_campaign=best-charleston-outdoor-dining&ot_marketing=true"},
+    {area:"danielIsland", tag:"fancy饮品", title:"The DIME 开心果拿铁与 gelato", summary:"水边小市场加咖啡馆：开心果拿铁、肉桂冰拿铁、dirty chai，配柴火披萨、gelato 和河景露台。", when:"30 River Landing Dr.", source:"thedimedi.com", url:"https://www.thedimedi.com/"},
+    {area:"danielIsland", tag:"新店", title:"Pizza A Modo Mio", summary:"意大利风味披萨店今年 2 月在 Clements Ferry Road 开了新分店，去 Cainhoy 一带顺路就能吃。", when:"2月开业 · 1937 Clements Ferry Rd.", source:"holycitysinner.com", url:"https://holycitysinner.com/food-bev/new-charleston-restaurants-2026/"},
+    {area:"jamesIsland", tag:"最新", title:"Ellie's Quality General 刚开业！", summary:"12 月 15 日才开的新宠：167 Raw 前主厨的两层小楼，楼下是本地农场市场加咖啡早午餐，楼上 50 座小酒馆供应 crudo、鞑靼牛肉和 chirashi 拼盘。不接受订位，早点去。", when:"12月15日开业 · 1919 Maybank Hwy.", source:"chshappenings.com", url:"https://www.chshappenings.com/p/riverland-terrace-gets-a-market-by-day-and-a-bistro-by-night"},
+    {area:"jamesIsland", tag:"新店", title:"Char House Social 德州牛排馆", summary:"The Harlow 团队的新店，牛排、汉堡、分享式小食，大户外区还有现场音乐，周日休息。", when:"11月6日开业 · 1234 Camp Rd.", source:"holycitysinner.com", url:"https://holycitysinner.com/food-bev/char-house-social-to-open-on-james-island-on-friday-nov-6/"},
+    {area:"jamesIsland", tag:"甜品", title:"Gustard's Custard + Caviar & Bananas", summary:"Harbor View Road 新开了 custard 冰淇淋店；Maybank 上的 Caviar & Bananas 咖啡市场 10 月也开了，岛上吃甜的选择一下子多了。", when:"10月开业 · 101 Harbor View Rd. / 1739 Maybank Hwy.", source:"holycitysinner.com", url:"https://holycitysinner.com/food-bev/new-charleston-restaurants-2026/"},
+    {area:"johnsIsland", tag:"海鲜", title:"The Brinery 生蚝小店", summary:"Wadmalaw Island 贝类养殖场自己开的店，给 The Ordinary 和 167 Raw 供货的生蚝，在这里直接吃到源头。", when:"1月开业 · 2871 Maybank Hwy.", source:"smithandryancollective.com", url:"https://smithandryancollective.com/blog/maybank-highway-has-four-new-signs-up-only-one-of-them-opens-this-month"},
+    {area:"johnsIsland", tag:"新店", title:"Locals Sushi & Sports Pub", summary:"Lowcountry 本地寿司连锁的第四家，开在 Live Oak Square，是 James Island 到 Kiawah 之间唯一的专门寿司店。", when:"瞄准9月开业 · 1804 Crowne Commons Way", source:"smithandryancollective.com", url:"https://smithandryancollective.com/blog/maybank-highway-has-four-new-signs-up-only-one-of-them-opens-this-month"},
+    {area:"johnsIsland", tag:"即将开", title:"Stono's Oyster Bar 水边生蚝吧", summary:"Stono River 边新建的水边餐厅，可以开船来停靠吃饭，还能带狗狗，预计 2027 年春天开，先记在小本本上。", when:"2027年春 · 2409 Maybank Hwy.", source:"smithandryancollective.com", url:"https://smithandryancollective.com/blog/maybank-highway-has-four-new-signs-up-only-one-of-them-opens-this-month"}
   ],
   markets: [
     {symbol:"SPY", label:"标普", price:729.61, changePercent:0.31},
@@ -420,15 +444,39 @@ function renderActivities(){
   });
 }
 
+var FOOD_AREAS=[
+  {key:"mountPleasant",title:"Mount Pleasant 家门口",short:"家门口",script:"close to home",color:"#d45d7a"},
+  {key:"charleston",title:"Charleston 市中心",short:"市中心",script:"downtown treats",color:"#8266b8"},
+  {key:"westAshley",title:"West Ashley",short:"West Ashley",script:"across the river",color:"#c97f16"},
+  {key:"danielIsland",title:"Daniel Island",short:"Daniel Island",script:"by the Wando",color:"#4f86a8"},
+  {key:"jamesIsland",title:"James Island",short:"James Island",script:"island favorites",color:"#5f8261"},
+  {key:"johnsIsland",title:"Johns Island",short:"Johns Island",script:"farm & sea",color:"#37908c"}
+];
+var foodFilter="all";
+function foodGuide(){
+  var groups=FOOD_AREAS.map(function(a){return {area:a,items:DATA.life.filter(function(i){return i.area===a.key})}}).filter(function(g){return g.items.length});
+  var chips=[{key:"all",short:"全部",color:"#b23e60",n:DATA.life.length}]
+    .concat(groups.map(function(g){return {key:g.area.key,short:g.area.short,color:g.area.color,n:g.items.length}}))
+    .map(function(c){var on=foodFilter===c.key;
+      return '<button type="button" class="chip fchip" data-key="'+c.key+'" aria-pressed="'+on+'" style="'+(on?'background:'+c.color+';box-shadow:0 3px 8px '+c.color+'55':'color:'+c.color+';border-color:'+c.color+'44')+'">'+esc(c.short)+' '+c.n+'</button>'}).join("");
+  var shown=groups.filter(function(g){return foodFilter==="all"||g.area.key===foodFilter});
+  var body=shown.map(function(g){
+    return '<div class="areah">'+flower(g.area.color,15)+'<h3 class="serif" style="color:'+g.area.color+'">'+esc(g.area.title)+'</h3><span class="script">'+esc(g.area.script)+'</span><span class="dots"></span></div>'+
+      '<ul class="rows">'+g.items.map(function(it){
+        return '<li><a class="row" href="'+esc(it.url)+'" target="_blank" rel="noreferrer"><span class="t">'+esc(it.title)+'<span class="arrow">↗</span></span><span class="sum">'+esc(it.summary)+'</span><span class="meta"><span class="pill tagpill" style="background:'+g.area.color+'">'+esc(it.tag)+'</span><span class="pill" style="background:'+g.area.color+'1c;color:'+g.area.color+'">'+esc(it.when)+'</span><span class="src">'+esc(it.source)+'</span></span></a></li>';
+      }).join("")+'</ul>';
+  }).join("");
+  return '<section class="paper">'+shead("生活小确幸","yummy little joys","#c97f16")+
+    '<p class="foodintro">大查尔斯顿好吃指南 · 专挑新开的、好玩的、奶茶和 fancy 饮品美食，从家门口一路吃到 Johns Island 🧋</p>'+
+    '<div class="chips" role="group" aria-label="按区域看好吃的">'+chips+'</div>'+body+'</section>';
+}
 function renderLife(){
-  document.getElementById("panel-2").innerHTML='<div class="stack">'+
-    '<div class="two">'+
-      section("生活小确幸","little joys","#c97f16",DATA.life,"今天没查到新店或优惠。")+
-      '<div class="stack" style="margin-top:0">'+marketsCard()+
-        section("远方来信","letters from afar","#4a7fb5",DATA.china,"远方今天没有新的来信。")+'</div>'+
-    '</div>'+
-    section("AI 小花束","from the future","#8266b8",DATA.ai,"AI 圈今天暂时安静。")+
-  '</div>';
+  document.getElementById("panel-2").innerHTML='<div class="stack">'+foodGuide()+
+    '<div class="two">'+marketsCard()+section("远方来信","letters from afar","#4a7fb5",DATA.china,"远方今天没有新的来信。")+'</div>'+
+    section("AI 小花束","from the future","#8266b8",DATA.ai,"AI 圈今天暂时安静。")+'</div>';
+  Array.prototype.forEach.call(document.querySelectorAll(".fchip"),function(b){
+    b.addEventListener("click",function(){foodFilter=b.getAttribute("data-key");renderLife()});
+  });
 }
 
 /* ---------- tabs ---------- */
