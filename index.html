@@ -823,7 +823,7 @@ function weatherCard(){
     '<div class="days">'+w.days.map(function(d,i){
       return '<div class="day'+(i===0?" first":"")+'"><div class="d">'+(i===0?"今天":weekday(d.date))+'</div>'+
         '<div class="i" aria-hidden="true">'+sky(d.summary)+'</div><div class="h">'+d.high+'°</div>'+
-        '<div class="l">'+d.low+'°</div>'+(d.precipChance>=20?'<div class="r">雨 '+d.precipChance+'%</div>':"")+'</div>';
+        '<div class="l">'+d.low+'°</div>'+(d.precipChance>=50?'<div class="r">雨 '+d.precipChance+'%</div>':"")+'</div>';
     }).join("")+'</div></section>';
 }
 function marketsCard(){
@@ -966,7 +966,7 @@ document.getElementById("greeting").textContent=DATA.greeting;
 document.getElementById("snapshot").textContent=DATA.snapshotLabel;
 document.getElementById("now").innerHTML='<span aria-hidden="true">'+sky(DATA.weather.description)+'</span> 现在 '+
   DATA.weather.temp+'°F <span class="muted">今天 '+DATA.weather.low+'–'+DATA.weather.high+'°F</span>'+
-  (DATA.weather.precipChance>=20?'<span style="color:#4a7fb5">记得带伞 ☂</span>':"");
+  (DATA.weather.precipChance>=50?'<span style="color:#4a7fb5">记得带伞 ☂</span>':"");
 document.getElementById("footflowers").innerHTML=flower("#e8a2b4",13)+flower("#b7a3dd",13)+flower("#9dbb9a",13);
 renderHome(); renderActivities(); renderLife(); showTab(0);
 
@@ -1012,7 +1012,7 @@ renderHome(); renderActivities(); renderLife(); showTab(0);
     document.getElementById("snapshot").textContent="天气为打开页面时的实时数据 · 活动与餐厅为 "+DATA.snapshotLabel.replace("整理 · 美东时间","整理");
     document.getElementById("now").innerHTML='<span aria-hidden="true">'+sky(DATA.weather.description)+'</span> 现在 '+
       DATA.weather.temp+'°F <span class="muted">今天 '+DATA.weather.low+'–'+DATA.weather.high+'°F</span>'+
-      (DATA.weather.precipChance>=20?'<span style="color:#4a7fb5">记得带伞 ☂</span>':"");
+      (DATA.weather.precipChance>=50?'<span style="color:#4a7fb5">记得带伞 ☂</span>':"");
     renderHome();
   }).catch(function(){/* offline: keep snapshot */});
 })();
