@@ -507,6 +507,53 @@ document.getElementById("now").innerHTML='<span aria-hidden="true">'+sky(DATA.we
   (DATA.weather.precipChance>=20?'<span style="color:#4a7fb5">记得带伞 ☂</span>':"");
 document.getElementById("footflowers").innerHTML=flower("#e8a2b4",13)+flower("#b7a3dd",13)+flower("#9dbb9a",13);
 renderHome(); renderActivities(); renderLife(); showTab(0);
+
+/* ---------- live weather + date (added 2026-12-22) ----------
+   打开页面时自己抓 Mount Pleasant 最新天气和日期，
+   不用每天 push，天气也永远是今天的。抓不到就用上面的快照。 */
+(function(){
+  var CODE={0:"Sunny",1:"Mainly sunny",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",
+    51:"Light rain",53:"Rain",55:"Rain",56:"Rain",57:"Rain",61:"Rain",63:"Rain",65:"Rain",
+    66:"Rain",67:"Rain",71:"Snow",73:"Snow",75:"Snow",77:"Snow",80:"Showers",81:"Showers",
+    82:"Showers",85:"Snow",86:"Snow",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+  function fmtTime(iso){
+    var d=new Date(iso); if(isNaN(d))return iso;
+    return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+  }
+  function todayET(){
+    return new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+  }
+  var now=todayET(), wk=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+  DATA.dateLabel=(now.getMonth()+1)+"月"+now.getDate()+"日"+wk[now.getDay()];
+  document.getElementById("dateline").textContent=DATA.dateLabel;
+  var url="https://api.open-meteo.com/v1/forecast?latitude=32.7946&longitude=-79.8626"+
+    "&current=temperature_2m,weather_code,wind_speed_10m"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset"+
+    "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=5";
+  fetch(url).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.current||!j.daily)return;
+    var d=j.daily;
+    DATA.weather={
+      temp:Math.round(j.current.temperature_2m),
+      high:Math.round(d.temperature_2m_max[0]), low:Math.round(d.temperature_2m_min[0]),
+      description:CODE[j.current.weather_code]||"Partly cloudy",
+      precipChance:d.precipitation_probability_max[0]||0,
+      sunrise:fmtTime(d.sunrise[0]), sunset:fmtTime(d.sunset[0]),
+      wind:Math.round(j.current.wind_speed_10m)+" mph",
+      days:d.time.map(function(t,i){return {date:t,high:Math.round(d.temperature_2m_max[i]),
+        low:Math.round(d.temperature_2m_min[i]),precipChance:d.precipitation_probability_max[i]||0,
+        summary:CODE[d.weather_code[i]]||"Partly cloudy"}})
+    };
+    var hr=now.getHours(), hello=hr<12?"早上好":(hr<18?"下午好":"晚上好");
+    DATA.greeting=hello+"，Mount Pleasant 今天 "+DATA.weather.low+"–"+DATA.weather.high+"°F，愿"+wk[now.getDay()].slice(2)+"慢慢展开。";
+    document.getElementById("greeting").textContent=DATA.greeting;
+    document.getElementById("snapshot").textContent="天气为打开页面时的实时数据 · 活动与餐厅为 "+DATA.snapshotLabel.replace("整理 · 美东时间","整理");
+    document.getElementById("now").innerHTML='<span aria-hidden="true">'+sky(DATA.weather.description)+'</span> 现在 '+
+      DATA.weather.temp+'°F <span class="muted">今天 '+DATA.weather.low+'–'+DATA.weather.high+'°F</span>'+
+      (DATA.weather.precipChance>=20?'<span style="color:#4a7fb5">记得带伞 ☂</span>':"");
+    renderHome();
+  }).catch(function(){/* offline: keep snapshot */});
+})();
 </script>
 </body>
 </html>
