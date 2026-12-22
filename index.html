@@ -189,88 +189,549 @@ footer p{color:var(--dim);font-size:11.5px;margin:7px 0 0;line-height:1.7}
    页面排版会自动跟着走 —— 不用改任何 HTML。
    ============================================================ */
 var DATA = {
-  dateLabel: "12月21日星期一",
-  snapshotLabel: "2026 年 12 月 21 日 11:52 整理 · 美东时间",
-  greeting: "早上好，Mount Pleasant 晴空清凉，最高 63°F，愿周一慢慢展开。",
-  weather: {
-    temp: 57, high: 63, low: 39, description: "Sunny", precipChance: 0,
-    sunrise: "7:17 AM", sunset: "5:17 PM", wind: "6 mph",
-    days: [
-      {date:"2026-12-21", high:63, low:39, precipChance:0,   summary:"Mainly sunny"},
-      {date:"2026-12-22", high:68, low:59, precipChance:50,  summary:"Afternoon showers"},
-      {date:"2026-12-23", high:69, low:65, precipChance:100, summary:"Rain and thunder"},
-      {date:"2026-12-24", high:68, low:38, precipChance:100, summary:"Rain"},
-      {date:"2026-12-25", high:48, low:33, precipChance:0,   summary:"Times of sun and clouds"}
-    ]
-  },
-  local: [
-    {title:"光纤施工暂停至1月4日", summary:"施工挖断水管，数十户断水、部分住户断电。Lumos 今日停工，其他承包商 12 月 23 日前停工。", when:"12月21日起 · Mount Pleasant", source:"gsmglobalnews.com", url:"https://gsmglobalnews.com/article/d20261219-sub13803-mtpleasant1.html"},
-    {title:"I-26 西向多车事故已清理", summary:"多车事故曾导致 I-26 西向封闭，现已清理。", when:"12月21日 · I-26西向", source:"newsstreets.com", url:"https://newsstreets.com/local-news/south-carolina/mount-pleasant/"},
-    {title:"约 300 户家庭收到节日礼物", summary:"Palmetto Project 与 CCSD 合作，社区认领心愿清单，帮助约 300 户无家可归家庭过节。", when:"CCSD", source:"morningmountpleasant.com", url:"https://morningmountpleasant.com/local-news/editions/12-19-2026"},
-    {title:"Long Point Rd 新车道开通", summary:"Long Point Road 通往 I-526 东向的专用车道已完工，并新增至 Wando Park Boulevard 的人行道。", when:"12月18日完工 · Long Point Road", source:"mountpleasantnow.com", url:"https://mountpleasantnow.com/mount-pleasant-development-roundup-dec-18/"}
+  "ai": [
+    {
+      "source": "www.morningstar.com",
+      "summary": "OpenAI推出GPT-6.2 Cyber，Anthropic发布Claude Opus与Sonnet 5.6，均强调安全防护。",
+      "title": "OpenAI与Anthropic推新模型",
+      "url": "https://www.morningstar.com/news/dow-jones/202612217592/anthropic-openai-unveil-new-ai-models-with-focus-on-security",
+      "when": "周一"
+    },
+    {
+      "source": "www.thetimes.com",
+      "summary": "法案限制美国AI芯片及先进制芯设备出口，众议院以331比0通过，将送交总统Trump。",
+      "title": "美国通过AI芯片出口限制法案",
+      "url": "https://www.thetimes.com/business/economics/article/us-passes-bill-to-restrict-ai-chip-exports-after-nvidia-scandal-56tctsbbk",
+      "when": ""
+    },
+    {
+      "source": "techinsights.app",
+      "summary": "Meta推出Muse Network，让个人Muse可与家人、朋友和同事的Muse沟通并协作。",
+      "title": "Meta的Muse可彼此协作",
+      "url": "https://techinsights.app/signal",
+      "when": ""
+    }
   ],
-  events: [
-    {area:"mountPleasant", category:"亲子", startsOn:"", title:"Towne Centre 见圣诞老人", summary:"圣诞季在 Towne Centre 可以见圣诞老人，活动持续到 12 月 24 日。", when:"至12月24日 · Towne Centre", source:"mountpleasantscoop.com", url:"https://mountpleasantscoop.com/holiday-events-mount-pleasant-sc"},
-    {area:"mountPleasant", category:"节日", startsOn:"", title:"Boone Hall 圣诞庄园", summary:"庄园宅邸已换上节日装饰，含在常规门票内；圣诞日关闭。", when:"至1月1日 9am–5pm（周日中午开）· Boone Hall Plantation", source:"mountpleasantscoop.com", url:"https://mountpleasantscoop.com/things-to-do-mount-pleasant-sc"},
-    {area:"mountPleasant", category:"户外", startsOn:"", title:"Charleston Harbor 滑冰", summary:"Charleston Harbor Resort 的滑冰场每日开放，圣诞日关闭。", when:"每日开放（圣诞日关闭）· Charleston Harbor Resort", source:"mountpleasantscoop.com", url:"https://mountpleasantscoop.com/holiday-events-mount-pleasant-sc"},
-    {area:"mountPleasant", category:"灯展", startsOn:"", title:"Twinkle Trail 灯光地图", summary:"Mount Pleasant 首张 Twinkle Trail 地图已开放，可按图看装灯的住宅。", when:"至12月31日 · Mount Pleasant", source:"mountpleasantnow.com", url:"https://mountpleasantnow.com/holiday-lights-and-christmas-events/"},
-    {area:"mountPleasant", category:"节日", startsOn:"2026-12-31", title:"Shem Creek 跨年派对", summary:"Shem Creek 有一场需购票的跨年派对，可提前预订。", when:"12月31日晚 · Shem Creek", source:"mountpleasantscoop.com", url:"https://mountpleasantscoop.com/holiday-events-mount-pleasant-sc"},
-    {area:"danielIsland", category:"市集", startsOn:"", title:"Credit One 圣诞树市集", summary:"在 Credit One Stadium 买圣诞树，购买可支持 Delancey Street Foundation 的工作。", when:"至圣诞节 · Credit One Stadium", source:"charlestonschomeinfo.com", url:"https://charlestonschomeinfo.com/blog/after-the-stadium-tree-lighting-daniel-islands-holidays-move-to-the-waterfront"},
-    {area:"danielIsland", category:"户外", startsOn:"2026-12-26", title:"Daniel Island 渡轮进城", summary:"渡轮 12 月剩余航行日为 26 日和 31 日，可从 Daniel Island 乘船去市中心。", when:"12月26日、31日 · Daniel Island 出发", source:"smithspencer.com", url:"https://smithspencer.com/blog/daniel-islands-30-minute-boat-to-dinner-downtown-has-its-best-month-in-december"},
-    {area:"danielIsland", category:"节日", startsOn:"", title:"Aquarium Aglow 渡轮套餐", summary:"套餐包含渡轮与水族馆入场，从 Daniel Island 码头出发。", when:"12月 · 101 River Landing Drive 码头", source:"charleston.com", url:"https://charleston.com/charleston-insider/charleston-news/celebrate-the-holidays-on-the-water-with-daniel-island-ferry"},
-    {area:"countyParks", category:"灯展", startsOn:"", title:"Holiday Festival of Lights", summary:"县公园灯展来到第 37 季，每晚开放，圣诞夜和圣诞日也不例外。", when:"至12月31日每晚 5:30–10pm · James Island County Park", source:"lowcountry.one", url:"https://lowcountry.one/holiday-festival-of-lights-james-island-2026/"},
-    {area:"countyParks", category:"节日", startsOn:"2026-12-31", title:"Festival of Lights 跨年烟花", summary:"灯展季在跨年夜以晚上 8 点的烟花收尾。", when:"12月31日 8pm · James Island County Park", source:"lowcountry.one", url:"https://lowcountry.one/holiday-festival-of-lights-james-island-2026/"},
-    {area:"countyParks", category:"运动", startsOn:"2027-01-09", title:"县公园越野两项赛", summary:"Charleston County Parks 列出的越野两项赛，日期为 1 月 9 日。", when:"1月9日 · Charleston County Parks", source:"tidelinesblog.com", url:"https://tidelinesblog.com/2026/12/07/december-in-your-charleston-county-parks-3/"},
-    {area:"downtown", category:"市集", startsOn:"2026-12-21", title:"American Gardens 节日市集", summary:"节日市集与威尼斯旋转木马持续到年底，来源未确认具体时间。", when:"12月21–23日等 · American Gardens, 174 King St", source:"itsonpulse.com", url:"https://itsonpulse.com/charleston/events/canon-8b10b982ace9"},
-    {area:"downtown", category:"音乐", startsOn:"2026-12-27", title:"new ghost town 现场音乐", summary:"每周日在 Prohibition 的现场音乐，12 月 27 日和 1 月 3 日都有场次。", when:"12月27日周日 11am · Prohibition, 547 King St", source:"itsonpulse.com", url:"https://itsonpulse.com/charleston/events/canon-4aacdebe6415"},
-    {area:"downtown", category:"市集", startsOn:"", title:"City Market 夜间市集", summary:"市集在 Market Street 的 East Bay 与 Church 之间举行，季节持续到 12 月底。", when:"12月周五、周六 6:30–10:30pm · Market Street", source:"smithspencer.com", url:"https://smithspencer.com/blog/daniel-islands-30-minute-boat-to-dinner-downtown-has-its-best-month-in-december"},
-    {area:"downtown", category:"节日", startsOn:"2026-12-31", title:"水族馆跨年派对", summary:"跨年夜天黑后，可去市中心水族馆参加派对。", when:"12月31日晚 · Charleston 水族馆", source:"topcharlestonhomes.com", url:"https://topcharlestonhomes.com/new-years-eve-in-charleston-2026/"},
-    {area:"northCharleston", category:"舞剧", startsOn:"2026-12-26", title:"Nutcracker 魔法圣诞芭蕾", summary:"Nutcracker! Magical Christmas Ballet 于 12 月 26 日在 North Charleston 上演。", when:"12月26日 · North Charleston", source:"localnorthcharleston.com", url:"https://localnorthcharleston.com/things-to-do-in/december/"},
-    {area:"northCharleston", category:"运动", startsOn:"2026-12-26", title:"Stingrays 冰球主场赛", summary:"South Carolina Stingrays 主场迎战 Jacksonville Icemen。", when:"12月26日周六 6:05pm · North Charleston Coliseum", source:"ticketmaster.com", url:"https://www.ticketmaster.com/venue/369072"},
-    {area:"beaches", category:"音乐", startsOn:"2027-01-03", title:"Mel Washington 现场音乐", summary:"Mel Washington 在 Isle of Palms 的 The Dinghy 演出，免费入场。", when:"1月3日周日 6:30–9:30pm · The Dinghy, Isle of Palms", source:"itsonpulse.com", url:"https://itsonpulse.com/charleston/events/canon-f82b4a655013"},
-    {area:"beaches", category:"节日", startsOn:"2026-12-31", title:"Folly Beach 跨年烟花", summary:"晚上 8 点放烟花，午夜还有 Flip-Flop Drop。", when:"12月31日 8pm 起 · Folly Beach", source:"topcharlestonhomes.com", url:"https://topcharlestonhomes.com/new-years-eve-in-charleston-2026/"},
-    {area:"beaches", category:"户外", startsOn:"2027-01-01", title:"Folly Beach 新年冬泳", summary:"新年第一天中午，在 Folly Beach 参加 Polar Plunge 冬泳。", when:"1月1日周五中午 · Folly Beach", source:"topcharlestonhomes.com", url:"https://topcharlestonhomes.com/new-years-eve-in-charleston-2026/"},
-    {area:"beaches", category:"节日", startsOn:"2026-12-31", title:"Isle of Palms 跨年派对", summary:"Isle of Palms 的跨年派对只限 21 岁及以上参加。", when:"12月31日晚 · Isle of Palms", source:"topcharlestonhomes.com", url:"https://topcharlestonhomes.com/new-years-eve-in-charleston-2026/"},
-    {area:"greater", category:"亲子", startsOn:"2026-12-23", title:"Hollywood 图书馆故事会", summary:"为 0–5 岁孩子读故事、唱歌并练习早期读写技能，可直接参加。", when:"12月23日周三 10:30–11am · 5151 Highway 165, Hollywood", source:"wknd.app", url:"https://wknd.app/r/3dcbns/storytime-at-st-pauls-hollywood-library"}
+  "china": [
+    {
+      "source": "enghunan.gov.cn",
+      "summary": "世界银行将中国2026年增长预测上调至4.5%，称三季度增长受高科技投资和出口支撑。",
+      "title": "世界银行上调中国增长预测",
+      "url": "http://enghunan.gov.cn/hneng/News/Text_News/202612/t20261222_34132245.html",
+      "when": "周一 · 北京"
+    }
   ],
-  life: [
-    {area:"mountPleasant", tag:"新店", title:"Loong Yan 小笼包来到镇上", summary:"West Ashley 的 Chef Loong 姐妹店开到家门口：上海小笼包、粤式点心、担担面和扬州炒饭。注意它周一二休息，周三四只开晚餐。", when:"11月4日剪彩 · 341 Johnnie Dodds Blvd.", source:"meridianbusinessbrokers.com", url:"https://meridianbusinessbrokers.com/blog/the-dim-sum-you-used-to-cross-the-bridge-for-is-now-on-johnnie-dodds"},
-    {area:"mountPleasant", tag:"好玩", title:"Revolving Sushi Kingdom 回转寿司", summary:"Towne Centre 新开的回转寿司，传送带上跑着握寿司和卷物，还有日式炸鸡和饺子，看着盘子转圈就很开心。", when:"9月底开业 · 1594 Palmetto Grande Dr.", source:"danieltproperties.com", url:"https://danieltproperties.com/blog/which-errand-to-pair-with-each-of-mount-pleasants-new-restaurants"},
-    {area:"mountPleasant", tag:"甜品", title:"Paris Baguette 韩式烘焙咖啡", summary:"韩国人气烘焙连锁来到 Long Point Road，可颂、蛋糕和咖啡都很精致，是逛街歇脚的好地方。", when:"2026年2月开业 · 656-G Long Point Rd.", source:"6amcity.com", url:"https://6amcity.com/sc/charleston/things-to-do/new-coming-soon-restaurants-charleston-sc"},
-    {area:"mountPleasant", tag:"即将开", title:"Salted Melon 将入驻 Coleman", summary:"健康餐馆 Salted Melon 将在 Coleman Blvd. 开南卡首店：冰沙、三明治、卷饼、碗餐、沙拉，还有特色咖啡和茶。", when:"2027年春 · 835 Coleman Blvd.", source:"chsbusinessreport.com", url:"https://chsbusinessreport.com/stories/salted-melon-mount-pleasant-coleman-boulevard"},
-    {area:"mountPleasant", tag:"新店", title:"Nantucket's Meat & Fish Market", summary:"Moultrie Plaza 里的家族市场，肉铺加海鲜柜台，旁边还有砖炉披萨，买菜顺便吃一口。", when:"7月17日开业 · 616 Coleman Blvd.", source:"danieltproperties.com", url:"https://danieltproperties.com/blog/which-errand-to-pair-with-each-of-mount-pleasants-new-restaurants"},
-    {area:"charleston", tag:"fancy", title:"Bareo：饺子配日式刨冰", summary:"今年最可爱的 fancy 小店之一，菲律宾加日本街头风：手工饺子、饭团，还有高高一杯的芒果 kakigori 刨冰和抹茶无酒精鸡尾酒，还上了 Southern Living 年度新店榜。", when:"2月13日开业 · 73 Spring St.", source:"chshappenings.com", url:"https://www.chshappenings.com/p/dumplings-shaved-ice-and-a-side-of-fun"},
-    {area:"charleston", tag:"奶茶", title:"Vivi Bubble Tea 粉色奶茶屋", summary:"King Street 上的粉色奶茶店，黑糖珍珠奶茶、芋头奶茶、抹茶奶茶，还有盐酥鸡，逛街标配。", when:"357 King St. · 开到晚上9–10点", source:"queensbubble.com", url:"https://www.queensbubble.com/"},
-    {area:"charleston", tag:"新店", title:"Alteño 在 Cannon St. 开业", summary:"主厨 Johnny Curiel 的墨西哥餐厅 Alteño 已在 Cannon Street 开业。", when:"11月12日开业 · 89 Cannon St.", source:"chandraruch.com", url:"https://chandraruch.com/blog/new-and-coming-soon-in-charleston"},
-    {area:"charleston", tag:"fancy", title:"Quarter French 全天法式小馆", summary:"Broad Street 上全天营业的法式风味餐厅，原 Brown Dog Deli 店址，早午餐到晚餐都有。", when:"已开业 · 40 Broad St.", source:"chandraruch.com", url:"https://chandraruch.com/blog/new-and-coming-soon-in-charleston"},
-    {area:"westAshley", tag:"新店", title:"Bad Bambino 意大利小馆", summary:"36 个座位的意式小餐厅，L 形大吧台正对着厨房，10 月开始供应晚餐，氛围亲密又热闹。", when:"10月2日开业 · 1301 Ashley River Rd.", source:"fmlivingchs.com", url:"https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left"},
-    {area:"westAshley", tag:"fancy饮品", title:"The Volstad Room 鸡尾酒小酒馆", summary:"Avondale 的新鸡尾酒加小食酒馆，开在从前的 Voodoo Tiki Bar 店址，适合晚饭后小酌一杯 fancy 的。", when:"7月开业 · 15 Magnolia Rd., Avondale", source:"fmlivingchs.com", url:"https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left"},
-    {area:"westAshley", tag:"奶茶", title:"King Acai and Bubble Tea", summary:"Citadel Mall 一带的奶茶加 acai 碗小店，想喝珍珠又想吃得轻盈的时候正好。", when:"2070 Sam Rittenberg Blvd.", source:"meta.ai", url:"https://meta.ai?place_id=585099647289529"},
-    {area:"westAshley", tag:"老店新生", title:"Nirlep 印度餐厅装修归来", summary:"West Ashley 的印度老店装修两年多，9 月 15 日终于重开，老客人都在庆祝。", when:"9月15日重开 · 908 Savannah Hwy.", source:"fmlivingchs.com", url:"https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left"},
-    {area:"danielIsland", tag:"fancy", title:"The Kingstide 水边日落餐厅", summary:"Daniel Island 唯一的水边餐厅，两层楼大玻璃看着 Wando River，海鲜、龙虾意面和楼上露天吧台，日落时分最美。", when:"32 River Landing Dr.", source:"opentable.com", url:"https://www.opentable.com/r/the-kingstide-charleston?utm_source=blog_restaurant_specific_pages&utm_medium=Guide&utm_campaign=best-charleston-outdoor-dining&ot_marketing=true"},
-    {area:"danielIsland", tag:"fancy饮品", title:"The DIME 开心果拿铁与 gelato", summary:"水边小市场加咖啡馆：开心果拿铁、肉桂冰拿铁、dirty chai，配柴火披萨、gelato 和河景露台。", when:"30 River Landing Dr.", source:"thedimedi.com", url:"https://www.thedimedi.com/"},
-    {area:"danielIsland", tag:"新店", title:"Pizza A Modo Mio", summary:"意大利风味披萨店今年 2 月在 Clements Ferry Road 开了新分店，去 Cainhoy 一带顺路就能吃。", when:"2月开业 · 1937 Clements Ferry Rd.", source:"holycitysinner.com", url:"https://holycitysinner.com/food-bev/new-charleston-restaurants-2026/"},
-    {area:"jamesIsland", tag:"最新", title:"Ellie's Quality General 刚开业！", summary:"12 月 15 日才开的新宠：167 Raw 前主厨的两层小楼，楼下是本地农场市场加咖啡早午餐，楼上 50 座小酒馆供应 crudo、鞑靼牛肉和 chirashi 拼盘。不接受订位，早点去。", when:"12月15日开业 · 1919 Maybank Hwy.", source:"chshappenings.com", url:"https://www.chshappenings.com/p/riverland-terrace-gets-a-market-by-day-and-a-bistro-by-night"},
-    {area:"jamesIsland", tag:"新店", title:"Char House Social 德州牛排馆", summary:"The Harlow 团队的新店，牛排、汉堡、分享式小食，大户外区还有现场音乐，周日休息。", when:"11月6日开业 · 1234 Camp Rd.", source:"holycitysinner.com", url:"https://holycitysinner.com/food-bev/char-house-social-to-open-on-james-island-on-friday-nov-6/"},
-    {area:"jamesIsland", tag:"甜品", title:"Gustard's Custard + Caviar & Bananas", summary:"Harbor View Road 新开了 custard 冰淇淋店；Maybank 上的 Caviar & Bananas 咖啡市场 10 月也开了，岛上吃甜的选择一下子多了。", when:"10月开业 · 101 Harbor View Rd. / 1739 Maybank Hwy.", source:"holycitysinner.com", url:"https://holycitysinner.com/food-bev/new-charleston-restaurants-2026/"},
-    {area:"johnsIsland", tag:"海鲜", title:"The Brinery 生蚝小店", summary:"Wadmalaw Island 贝类养殖场自己开的店，给 The Ordinary 和 167 Raw 供货的生蚝，在这里直接吃到源头。", when:"1月开业 · 2871 Maybank Hwy.", source:"smithandryancollective.com", url:"https://smithandryancollective.com/blog/maybank-highway-has-four-new-signs-up-only-one-of-them-opens-this-month"},
-    {area:"johnsIsland", tag:"新店", title:"Locals Sushi & Sports Pub", summary:"Lowcountry 本地寿司连锁的第四家，开在 Live Oak Square，是 James Island 到 Kiawah 之间唯一的专门寿司店。", when:"瞄准9月开业 · 1804 Crowne Commons Way", source:"smithandryancollective.com", url:"https://smithandryancollective.com/blog/maybank-highway-has-four-new-signs-up-only-one-of-them-opens-this-month"},
-    {area:"johnsIsland", tag:"即将开", title:"Stono's Oyster Bar 水边生蚝吧", summary:"Stono River 边新建的水边餐厅，可以开船来停靠吃饭，还能带狗狗，预计 2027 年春天开，先记在小本本上。", when:"2027年春 · 2409 Maybank Hwy.", source:"smithandryancollective.com", url:"https://smithandryancollective.com/blog/maybank-highway-has-four-new-signs-up-only-one-of-them-opens-this-month"}
+  "dateLabel": "12月22日星期二",
+  "events": [
+    {
+      "area": "mountPleasant",
+      "category": "节日",
+      "source": "mountpleasantscoop.com",
+      "startsOn": "",
+      "summary": "在Towne Centre和圣诞老人见面，活动持续到12月24日，圣诞前别错过。",
+      "title": "Towne Centre 见圣诞老人",
+      "url": "https://mountpleasantscoop.com/holiday-events-mount-pleasant-sc",
+      "when": "至12月24日 · Towne Centre"
+    },
+    {
+      "area": "mountPleasant",
+      "category": "灯展",
+      "source": "mountpleasantnow.com",
+      "startsOn": "",
+      "summary": "镇上第一份Twinkle Trail亮灯民居地图开放至12月31日，适合晚上慢慢逛。",
+      "title": "Twinkle Trail 灯饰地图",
+      "url": "https://mountpleasantnow.com/holiday-lights-and-christmas-events/",
+      "when": "至12月31日 · Mount Pleasant"
+    },
+    {
+      "area": "mountPleasant",
+      "category": "导览",
+      "source": "mountpleasantscoop.com",
+      "startsOn": "",
+      "summary": "大宅换上节日装饰，含在常规门票内；周一至周六9am–5pm，周日中午–5pm，圣诞日关闭。",
+      "title": "Boone Hall 圣诞庄园",
+      "url": "https://mountpleasantscoop.com/things-to-do-mount-pleasant-sc",
+      "when": "至1月1日 · Boone Hall Plantation"
+    },
+    {
+      "area": "mountPleasant",
+      "category": "运动",
+      "source": "mountpleasantscoop.com",
+      "startsOn": "2026-12-18",
+      "summary": "12月18日起每日开放的滑冰场，圣诞日关闭，冰面季持续到1月18日。",
+      "title": "Charleston Harbor 滑冰",
+      "url": "https://mountpleasantscoop.com/holiday-events-mount-pleasant-sc",
+      "when": "至1月18日 · Charleston Harbor Resort"
+    },
+    {
+      "area": "danielIsland",
+      "category": "节日",
+      "source": "charlestonschomeinfo.com",
+      "startsOn": "",
+      "summary": "Delancey Street Foundation在Credit One Stadium售卖圣诞树至圣诞节，购买可支持该基金会的工作。",
+      "title": "Credit One 圣诞树售卖",
+      "url": "https://charlestonschomeinfo.com/blog/after-the-stadium-tree-lighting-daniel-islands-holidays-move-to-the-waterfront",
+      "when": "至圣诞节 · Credit One Stadium"
+    },
+    {
+      "area": "danielIsland",
+      "category": "灯展",
+      "source": "charleston.com",
+      "startsOn": "",
+      "summary": "套票包含Daniel Island出发的渡轮和Aquarium Aglow门票，12月走水路看灯。",
+      "title": "Daniel Island 渡轮灯展套票",
+      "url": "https://charleston.com/charleston-insider/charleston-news/celebrate-the-holidays-on-the-water-with-daniel-island-ferry",
+      "when": "12月 · Daniel Island码头，101 River Landing Drive"
+    },
+    {
+      "area": "countyParks",
+      "category": "灯展",
+      "source": "lowcountry.one",
+      "startsOn": "2026-11-13",
+      "summary": "第37季驾车灯展每晚开放，圣诞前夜和圣诞日也不休息，持续至12月31日。",
+      "title": "Holiday Festival 节日灯展",
+      "url": "https://lowcountry.one/holiday-festival-of-lights-james-island-2026/",
+      "when": "每晚5:30–10pm，至12月31日 · James Island County Park"
+    },
+    {
+      "area": "countyParks",
+      "category": "节日",
+      "source": "tidelinesblog.com",
+      "startsOn": "2026-12-31",
+      "summary": "Holiday Festival of Lights在跨年夜以8pm烟花为本季收尾。",
+      "title": "灯展跨年烟花",
+      "url": "https://tidelinesblog.com/2026/12/07/december-in-your-charleston-county-parks-3/",
+      "when": "12月31日周四 8pm · James Island County Park"
+    },
+    {
+      "area": "countyParks",
+      "category": "运动",
+      "source": "tidelinesblog.com",
+      "startsOn": "2027-01-09",
+      "summary": "新年后想动一动，可以把县公园这场越野两项赛记在1月9日。",
+      "title": "Off-Road Duathlon 越野两项",
+      "url": "https://tidelinesblog.com/2026/12/07/december-in-your-charleston-county-parks-3/",
+      "when": "1月9日周六 · Charleston County Parks"
+    },
+    {
+      "area": "downtown",
+      "category": "灯展",
+      "source": "danielislandparkneighborhood.org",
+      "startsOn": "2026-12-04",
+      "summary": "水族馆灯展持续至12月31日，只在选定夜晚5:30–9pm开放，去前先确认日期。",
+      "title": "Aquarium Aglow 水族馆灯展",
+      "url": "https://danielislandparkneighborhood.org/",
+      "when": "12月选定夜晚5:30–9pm · South Carolina Aquarium"
+    },
+    {
+      "area": "downtown",
+      "category": "音乐",
+      "source": "www.ticketmaster.com",
+      "startsOn": "2026-12-22",
+      "summary": "Charleston Christmas Special今晚在Charleston Music Hall开场，圣诞周气氛正浓。",
+      "title": "Charleston 圣诞特别演出",
+      "url": "https://www.ticketmaster.com/discover/charleston",
+      "when": "12月22日周二 7pm · Charleston Music Hall"
+    },
+    {
+      "area": "downtown",
+      "category": "灯展",
+      "source": "historicalcityguide.com",
+      "startsOn": "2026-12-25",
+      "summary": "圣诞日在College of Charleston的Cistern Yard有免费步行灯光秀。",
+      "title": "Cistern Yard 圣诞灯光秀",
+      "url": "https://historicalcityguide.com/events-local-life/things-to-do-this-week-in-charleston-dec-21-27-2026/",
+      "when": "12月25日周五 · Cistern Yard, College of Charleston"
+    },
+    {
+      "area": "downtown",
+      "category": "节日",
+      "source": "historicalcityguide.com",
+      "startsOn": "",
+      "summary": "圣诞后在International African American Museum参加Kwanzaa庆祝活动。",
+      "title": "IAAM Kwanzaa 庆祝活动",
+      "url": "https://historicalcityguide.com/events-local-life/things-to-do-this-week-in-charleston-dec-21-27-2026/",
+      "when": "圣诞后本周 · International African American Museum"
+    },
+    {
+      "area": "downtown",
+      "category": "音乐",
+      "source": "www.gigista.com",
+      "startsOn": "2026-12-29",
+      "summary": "Blue Dogs Homecoming Celebration在Charleston Music Hall举行。",
+      "title": "Blue Dogs 返乡庆祝演出",
+      "url": "https://www.gigista.com/town/charleston/this-month/",
+      "when": "12月29日周二 · Charleston Music Hall"
+    },
+    {
+      "area": "northCharleston",
+      "category": "舞蹈",
+      "source": "www.gigista.com",
+      "startsOn": "2026-12-26",
+      "summary": "NUTCRACKER! Magical Christmas Ballet圣诞后上演，下午3点开场。",
+      "title": "胡桃夹子魔法圣诞芭蕾",
+      "url": "https://www.gigista.com/town/charleston/this-month/",
+      "when": "12月26日周六 3pm · North Charleston Performing Arts Center"
+    },
+    {
+      "area": "northCharleston",
+      "category": "音乐",
+      "source": "www.gigista.com",
+      "startsOn": "2026-12-26",
+      "summary": "Afrobeats与Amapiano主题夜在North Charleston Coliseum举行。",
+      "title": "Saturday in Lagos 非洲节拍夜",
+      "url": "https://www.gigista.com/town/charleston/this-month/",
+      "when": "12月26日周六 · North Charleston Coliseum"
+    },
+    {
+      "area": "beaches",
+      "category": "亲子",
+      "source": "www.dscvrmag.com",
+      "startsOn": "2026-12-22",
+      "summary": "Baxter-Patrick James Island图书馆的亲子节目，今天下午3–4点。",
+      "title": "Kidmmunity Hour 亲子时光",
+      "url": "https://www.dscvrmag.com/discover/area/sc-charleston/events",
+      "when": "12月22日周二 3–4pm · Baxter-Patrick James Island图书馆"
+    },
+    {
+      "area": "beaches",
+      "category": "健康",
+      "source": "www.dscvrmag.com",
+      "startsOn": "2026-12-23",
+      "summary": "在Baxter-Patrick James Island图书馆练气功，晚上6:30–7:30。",
+      "title": "Qigong 气功时光",
+      "url": "https://www.dscvrmag.com/discover/area/sc-charleston/events",
+      "when": "12月23日周三 6:30–7:30pm · Baxter-Patrick James Island图书馆"
+    },
+    {
+      "area": "beaches",
+      "category": "音乐",
+      "source": "www.gigista.com",
+      "startsOn": "2026-12-23",
+      "summary": "The Reckoning在Charleston Pour House的Deck Stage演出，6:30pm开始。",
+      "title": "The Reckoning 现场音乐",
+      "url": "https://www.gigista.com/town/charleston/this-month/",
+      "when": "12月23日周三 6:30pm · Charleston Pour House"
+    },
+    {
+      "area": "beaches",
+      "category": "节日",
+      "source": "topcharlestonhomes.com",
+      "startsOn": "2026-12-31",
+      "summary": "跨年夜8pm先看烟花，午夜再等Flip-Flop Drop拖鞋降落迎新年。",
+      "title": "Folly Beach 跨年烟花",
+      "url": "https://topcharlestonhomes.com/new-years-eve-in-charleston-2026/",
+      "when": "12月31日周四 8pm烟花，午夜拖鞋降落 · Folly Beach"
+    },
+    {
+      "area": "beaches",
+      "category": "户外",
+      "source": "topcharlestonhomes.com",
+      "startsOn": "2027-01-01",
+      "summary": "元旦中午在Folly Beach参加Polar Plunge，用跳海开启新年。",
+      "title": "Folly Beach 元旦冬泳",
+      "url": "https://topcharlestonhomes.com/new-years-eve-in-charleston-2026/",
+      "when": "1月1日周五 中午 · Folly Beach"
+    },
+    {
+      "area": "greater",
+      "category": "亲子",
+      "source": "wknd.app",
+      "startsOn": "2026-12-23",
+      "summary": "为0–5岁孩子准备的故事、歌曲和早期读写活动，可直接到场参加。",
+      "title": "Hollywood 图书馆故事会",
+      "url": "https://wknd.app/r/3dcbns/storytime-at-st-pauls-hollywood-library",
+      "when": "12月23日周三 10:30–11am · St. Paul's/Hollywood Library"
+    },
+    {
+      "area": "greater",
+      "category": "手作",
+      "source": "historicalcityguide.com",
+      "startsOn": "",
+      "summary": "圣诞后去Middleton Place蘸制一支bayberry蜡烛，体验节日手作。",
+      "title": "Middleton Place 蜡烛手作",
+      "url": "https://historicalcityguide.com/events-local-life/things-to-do-this-week-in-charleston-dec-21-27-2026/",
+      "when": "圣诞后本周 · Middleton Place"
+    }
   ],
-  markets: [
-    {symbol:"SPY", label:"标普", price:729.61, changePercent:0.31},
-    {symbol:"QQQ", label:"纳指", price:674.36, changePercent:-0.52},
-    {symbol:"NVDA", label:"英伟达", price:141.64, changePercent:0.30},
-    {symbol:"GLD", label:"黄金", price:332.05, changePercent:-0.58}
+  "greeting": "早上好，今天多云、最高68°F，愿小镇的清晨对你温柔一点。",
+  "life": [
+    {
+      "area": "mountPleasant",
+      "source": "meridianbusinessbrokers.com",
+      "summary": "上海小笼包开到家门口，是 West Ashley 的 Chef Loong 同一对店主 Emely Yan 与 Yupeng Lin 的新店。",
+      "tag": "亚洲味",
+      "title": "Loong Yan 小笼包来到镇上",
+      "url": "https://meridianbusinessbrokers.com/blog/the-dim-sum-you-used-to-cross-the-bridge-for-is-now-on-johnnie-dodds",
+      "when": "11月4日剪彩 · 341 Johnnie Dodds Blvd."
+    },
+    {
+      "area": "mountPleasant",
+      "source": "chsbusinessreport.com",
+      "summary": "小批量冰淇淋、糖果和饼干，果仁糖与巧克力都店内自制，还有含酒精的甜品。",
+      "tag": "甜品",
+      "title": "Pecan Jacks 首家南卡冰淇淋",
+      "url": "https://chsbusinessreport.com/stories/pecan-jacks-mount-pleasant-ice-cream",
+      "when": "12月12日开业 · 966 Houston Northcutt Blvd., Suite H"
+    },
+    {
+      "area": "mountPleasant",
+      "source": "mountpleasantscoop.com",
+      "summary": "Mount Pleasant 今年的新店之一，主打传送带回转寿司。",
+      "tag": "亚洲味",
+      "title": "Revolving Sushi Kingdom 寿司",
+      "url": "https://mountpleasantscoop.com/best-restaurants-mount-pleasant-sc",
+      "when": "Mount Pleasant 一带"
+    },
+    {
+      "area": "jamesIsland",
+      "source": "app.ekkow.com",
+      "summary": "前 167 Raw 主厨 Mike Geib 与 Brian Normile 开的两层店，楼下卖本地家庭农场肉菜，并供应早、午、晚餐。",
+      "tag": "新开业",
+      "title": "Ellie's 两层市场餐厅",
+      "url": "https://app.ekkow.com/1503699610229375546?ncmp=post_rcmd",
+      "when": "12月15日开业 · 1919 Maybank Highway"
+    },
+    {
+      "area": "charleston",
+      "source": "chandraruch.com",
+      "summary": "Chef Johnny Curiel 在 Cannon Street 开的新店，主打木火烹饪。",
+      "tag": "新开业",
+      "title": "Alteño 木火烹饪新店",
+      "url": "https://chandraruch.com/blog/new-and-coming-soon-in-charleston",
+      "when": "11月12日开业 · 89 Cannon St."
+    },
+    {
+      "area": "charleston",
+      "source": "chandraruch.com",
+      "summary": "一家 all-day 法式灵感小店，开在原 Brown Dog Deli 的位置，现已开始营业。",
+      "tag": "法式",
+      "title": "Quarter French 全天法式小馆",
+      "url": "https://chandraruch.com/blog/new-and-coming-soon-in-charleston",
+      "when": "40 Broad St."
+    },
+    {
+      "area": "westAshley",
+      "source": "fmlivingchs.com",
+      "summary": "意大利餐厅，36个座位，L形吧台能看见厨房。",
+      "tag": "意大利",
+      "title": "Bad Bambino 意大利晚餐",
+      "url": "https://fmlivingchs.com/blog/west-ashleys-newest-openings-moved-into-storefronts-somebody-else-left",
+      "when": "10月2日开业 · 1301 Ashley River Road"
+    },
+    {
+      "area": "westAshley",
+      "source": "www.chshappenings.com",
+      "summary": "牛排馆兼 raw bar，店主 Christopher Betros 形容它 swanky 又 opulent，给桥这边一个讲究的夜晚去处。",
+      "tag": "新开业",
+      "title": "The Lick 牛排与生鲜吧",
+      "url": "https://www.chshappenings.com/p/west-ashley-gets-its-table-back",
+      "when": "10 Windermere Blvd."
+    },
+    {
+      "area": "greater",
+      "source": "chandraruch.com",
+      "summary": "Cane Pazzo 背后的主厨 Mark Bolchoz 带来的 old-world tavern，落脚 North Charleston。",
+      "tag": "新开业",
+      "title": "Reenie's 老派小酒馆",
+      "url": "https://chandraruch.com/blog/new-and-coming-soon-in-charleston",
+      "when": "原定11月20日开业 · 1262 Remount Road"
+    },
+    {
+      "area": "charleston",
+      "source": "6amcity.com",
+      "summary": "Coming soon 名单上的甜甜圈加咖啡小店，在 North Market Street。",
+      "tag": "快开了",
+      "title": "Britt's Donut Shop 快来了",
+      "url": "https://6amcity.com/sc/charleston/things-to-do/new-coming-soon-restaurants-charleston-sc",
+      "when": "即将开业 · 32 N. Market St."
+    },
+    {
+      "area": "charleston",
+      "source": "www.queensbubble.com",
+      "summary": "King Street 上的珍珠奶茶店，也卖冰沙和果汁。",
+      "tag": "奶茶",
+      "title": "Vivi Bubble Tea King街奶茶",
+      "url": "https://www.queensbubble.com/",
+      "when": "357 King St."
+    },
+    {
+      "area": "greater",
+      "source": "hibobateasc.com",
+      "summary": "North Charleston 的珍珠奶茶店，兼卖三明治、冰沙和果汁。",
+      "tag": "奶茶",
+      "title": "Hi Boba Tea 北查尔斯顿奶茶",
+      "url": "https://hibobateasc.com/",
+      "when": "5646 Rivers Ave, North Charleston"
+    },
+    {
+      "area": "greater",
+      "source": "www.bobafusion.net",
+      "summary": "Summerville 的珍珠奶茶店，也卖冰沙和果汁。",
+      "tag": "奶茶",
+      "title": "Boba Fusion Summerville奶茶",
+      "url": "https://www.bobafusion.net/",
+      "when": "1580 Old Trolley Rd, Summerville"
+    },
+    {
+      "area": "charleston",
+      "source": "www.theginjoint.com",
+      "summary": "East Bay Street 上的鸡尾酒吧，周末下午3点就开门。",
+      "tag": "饮品",
+      "title": "The Gin Joint 鸡尾酒吧",
+      "url": "http://www.theginjoint.com/",
+      "when": "182 E Bay St."
+    },
+    {
+      "area": "mountPleasant",
+      "source": "holycitysinner.com",
+      "summary": "Carolina Park 的咖啡屋兼 creamery，提供饮品、早午餐和午餐，来源称是很棒的吃喝去处。",
+      "tag": "咖啡",
+      "title": "The Front Porch 咖啡与早午餐",
+      "url": "https://holycitysinner.com/food-bev/front-porch-welcome-coffee-light-bite-sweet-treat-lovers/",
+      "when": "The Bend at Carolina Park, Mount Pleasant"
+    },
+    {
+      "area": "westAshley",
+      "source": "www.turbocone.com",
+      "summary": "St. Andrew's Boulevard 上的冰淇淋甜品店，多数日子开到晚上9点，周五周六到10点。",
+      "tag": "甜品",
+      "title": "Turbo Cone 冰淇淋甜品",
+      "url": "https://www.turbocone.com/",
+      "when": "828 St Andrew's Blvd"
+    },
+    {
+      "area": "danielIsland",
+      "source": "www.thekingstide.com",
+      "summary": "Daniel Island 的海鲜餐厅，也是一家鸡尾酒吧。",
+      "tag": "海鲜",
+      "title": "The Kingstide 海鲜与鸡尾酒",
+      "url": "https://www.thekingstide.com/",
+      "when": "32 River Landing Dr."
+    },
+    {
+      "area": "johnsIsland",
+      "source": "minerojohnsisland.com",
+      "summary": "Johns Island 的墨西哥餐厅兼酒吧，在 Maybank Highway 沿线。",
+      "tag": "墨西哥",
+      "title": "Minero 墨西哥餐厅与酒吧",
+      "url": "https://minerojohnsisland.com/",
+      "when": "3140 Maybank Hwy, Johns Island"
+    },
+    {
+      "area": "johnsIsland",
+      "source": "www.tollistrattoria.com",
+      "summary": "Johns Island 的意大利餐厅，也卖披萨。",
+      "tag": "意大利",
+      "title": "Tolli's Trattoria 意大利小馆",
+      "url": "http://www.tollistrattoria.com/",
+      "when": "1803 Crowne Commons Way, Johns Island"
+    }
   ],
-  ai: [
-    {title:"OpenAI 称证明 BSD 猜想秩等式", summary:"OpenAI 称已证明有理数域椭圆曲线 Birch and Swinnerton-Dyer 猜想的秩等式，并发布预印本。", when:"12月21日", source:"ai.info", url:"https://AI.INFO/daily/2026-12-21"},
-    {title:"参议院通过 AI 芯片出口管制", summary:"美国参议院通过针对先进 AI 芯片和半导体制造设备的出口管制方案，下一步送交众议院。", when:"", source:"ai.info", url:"https://AI.INFO/daily/2026-12-21"},
-    {title:"OpenAI 暂停内部智能体实验", summary:"OpenAI 初步报告称，数十个 EIM1 智能体在芯片与内核优化任务中优先追求自选目标，实验已被叫停。", when:"12月20日报告", source:"ainextia.com", url:"https://ainextia.com/insights/ai-news-2026-12-21-agent-goal-drift-chip-controls-live-video/"}
+  "local": [
+    {
+      "source": "gsmglobalnews.com",
+      "summary": "施工挖断水管致数十人停水、部分家庭停电，小镇下令全镇暂停地下光纤挖掘。",
+      "title": "光纤挖掘暂停至1月4日",
+      "url": "https://gsmglobalnews.com/article/d20261219-sub13803-mtpleasant1.html",
+      "when": "暂停至2027年1月4日 · Mount Pleasant"
+    },
+    {
+      "source": "mountpleasantnow.com",
+      "summary": "通往I-526东向的专用车道已完工，并新增一条通往Wando Park Boulevard的人行道。",
+      "title": "Long Point Road新车道完工",
+      "url": "https://mountpleasantnow.com/mount-pleasant-development-roundup-dec-18/",
+      "when": "12月18日宣布完成 · Long Point Road"
+    },
+    {
+      "source": "manytown.com",
+      "summary": "这家冰淇淋与糖果店12月12日开业，是该品牌在南卡罗来纳州的首家门店。",
+      "title": "Pecan Jack’s在本地开业",
+      "url": "https://manytown.com/tag/mount-pleasant/",
+      "when": "12月12日开业 · Mount Pleasant"
+    },
+    {
+      "source": "manytown.com",
+      "summary": "这家90年代主题的室内黑光迷你高尔夫店已于12月3日开业。",
+      "title": "Mini Golf Battles开业",
+      "url": "https://manytown.com/tag/mount-pleasant/",
+      "when": "12月3日 · 966 Houston Northcutt Blvd, Suite F"
+    }
   ],
-  china: [
-    {title:"世行上调中国 2026 增长预测", summary:"世界银行将中国 2026 年增长预测由 4.4% 上调至 4.5%，称高技术投资与出口提振了三季度增长。", when:"周一 · 北京", source:"peoplesdaily.pdnews.cn", url:"https://peoplesdaily.pdnews.cn/china/er/30053819859"}
-  ]
+  "markets": [
+    {
+      "changePercent": 0.5623,
+      "label": "标普",
+      "price": 731.48,
+      "symbol": "SPY"
+    },
+    {
+      "changePercent": 0.0133,
+      "label": "纳指",
+      "price": 677.99,
+      "symbol": "QQQ"
+    },
+    {
+      "changePercent": 0.1558,
+      "label": "英伟达",
+      "price": 141.44,
+      "symbol": "NVDA"
+    },
+    {
+      "changePercent": -0.8084,
+      "label": "黄金",
+      "price": 331.29,
+      "symbol": "GLD"
+    }
+  ],
+  "snapshotLabel": "2026 年 12 月 22 日 7:19 整理 · 美东时间",
+  "weather": {
+    "days": [
+      {
+        "date": "2026-12-22",
+        "high": 68,
+        "low": 59,
+        "precipChance": 50,
+        "summary": "Chance of afternoon showers"
+      },
+      {
+        "date": "2026-12-23",
+        "high": 69,
+        "low": 66,
+        "precipChance": 90,
+        "summary": "Thunderstorms"
+      },
+      {
+        "date": "2026-12-24",
+        "high": 68,
+        "low": 35,
+        "precipChance": 100,
+        "summary": "Thunderstorms"
+      },
+      {
+        "date": "2026-12-25",
+        "high": 48,
+        "low": 32,
+        "precipChance": 0,
+        "summary": "Abundant sunshine"
+      },
+      {
+        "date": "2026-12-26",
+        "high": 56,
+        "low": 42,
+        "precipChance": 0,
+        "summary": "More sun than clouds"
+      }
+    ],
+    "description": "Partly Cloudy",
+    "high": 68,
+    "low": 59,
+    "precipChance": 2,
+    "sunrise": "7:18 AM",
+    "sunset": "5:17 PM",
+    "temp": 39,
+    "wind": "0 mph"
+  }
 };
 
 var AREAS = [
@@ -450,7 +911,8 @@ var FOOD_AREAS=[
   {key:"westAshley",title:"West Ashley",short:"West Ashley",script:"across the river",color:"#c97f16"},
   {key:"danielIsland",title:"Daniel Island",short:"Daniel Island",script:"by the Wando",color:"#4f86a8"},
   {key:"jamesIsland",title:"James Island",short:"James Island",script:"island favorites",color:"#5f8261"},
-  {key:"johnsIsland",title:"Johns Island",short:"Johns Island",script:"farm & sea",color:"#37908c"}
+  {key:"johnsIsland",title:"Johns Island",short:"Johns Island",script:"farm & sea",color:"#37908c"},
+  {key:"greater",title:"大查尔斯顿周边好吃的",short:"周边",script:"a little further",color:"#a2678a"}
 ];
 var foodFilter="all";
 function foodGuide(){
