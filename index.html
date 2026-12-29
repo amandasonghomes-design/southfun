@@ -790,10 +790,56 @@ function weatherCard(){
     }).join("")+'</div></section>';
 }
 
+
+/* daily Bible verse (added 2026-12-28) — 按日期自动轮换，每天一句短的鼓励经文 */
+var VERSES=[
+["你们要将一切的忧虑卸给神，因为他顾念你们。","彼得前书 5:7"],
+["我靠着那加给我力量的，凡事都能做。","腓立比书 4:13"],
+["你要专心仰赖耶和华，不可倚靠自己的聪明。","箴言 3:5"],
+["耶和华是我的牧者，我必不至缺乏。","诗篇 23:1"],
+["应当一无挂虑，只要凡事借着祷告、祈求，和感谢，将你们所要的告诉神。","腓立比书 4:6"],
+["神所赐给我们的，不是胆怯的心，乃是刚强、仁爱、谨守的心。","提摩太后书 1:7"],
+["你们要休息，要知道我是神。","诗篇 46:10"],
+["凡等候耶和华的，必重新得力。","以赛亚书 40:31"],
+["喜乐的心乃是良药。","箴言 17:22"],
+["耶和华必在你前面行，他必与你同在。","申命记 31:8"],
+["我留下平安给你们，我将我的平安赐给你们。","约翰福音 14:27"],
+["你的话是我脚前的灯，是我路上的光。","诗篇 119:105"],
+["要常常喜乐，不住地祷告，凡事谢恩。","帖撒罗尼迦前书 5:16-18"],
+["爱是恒久忍耐，又有恩慈。","哥林多前书 13:4"],
+["耶和华的慈爱永不断绝，他的怜悯永不止息。","耶利米哀歌 3:22"],
+["每早晨，这都是新的；你的诚实极其广大。","耶利米哀歌 3:23"],
+["我将这些事告诉你们，是要叫你们在我里面有平安。","约翰福音 16:33"],
+["神爱世人，甚至将他的独生子赐给他们。","约翰福音 3:16"],
+["你要把你的事交托耶和华，并倚靠他，他就必成全。","诗篇 37:5"],
+["耶和华靠近伤心的人，拯救灵性痛悔的人。","诗篇 34:18"],
+["你们祈求，就给你们；寻找，就寻见。","马太福音 7:7"],
+["我的恩典够你用的，因为我的能力是在人的软弱上显得完全。","哥林多后书 12:9"],
+["靠耶和华而得的喜乐是你们的力量。","尼希米记 8:10"],
+["他使我的灵魂苏醒，为自己的名引导我走义路。","诗篇 23:3"],
+["凡劳苦担重担的人，可以到我这里来，我就使你们得安息。","马太福音 11:28"],
+["神既不爱惜自己的儿子为我们众人舍了，岂不也把万物和他一同白白地赐给我们吗？","罗马书 8:32"],
+["耶和华是我的力量，是我的盾牌，我心里倚靠他就得帮助。","诗篇 28:7"],
+["你们要先求他的国和他的义，这些东西都要加给你们了。","马太福音 6:33"],
+["我知道我向你们所怀的意念是赐平安的意念，不是降灾祸的意念。","耶利米书 29:11"],
+["在人这是不能的，在神凡事都能。","马太福音 19:26"],
+["耶和华必成全关乎我的事。","诗篇 138:8"]
+];
+function verseCard(){
+  var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+  var start=new Date(now.getFullYear(),0,0);
+  var day=Math.floor((now-start)/86400000);
+  var v=VERSES[day%VERSES.length];
+  return '<section class="paper" aria-label="每日经文" style="text-align:center;padding:14px 18px">'+
+    '<div class="serif" style="font-size:12px;color:var(--rose-deep);letter-spacing:.18em;margin-bottom:6px">✿ 每日经文 ✿</div>'+
+    '<div class="serif" style="font-size:16px;line-height:1.7;color:inherit">「'+esc(v[0])+'」</div>'+
+    '<div style="font-size:12px;color:var(--dim);margin-top:5px">— '+esc(v[1])+'</div></section>';
+}
+
 /* ---------- panels ---------- */
 function renderHome(){
   var soon=sortEvents(DATA.events).slice(0,5);
-  document.getElementById("panel-0").innerHTML='<div class="stack">'+weatherCard()+
+  document.getElementById("panel-0").innerHTML='<div class="stack">'+weatherCard()+verseCard()+
     '<div class="two">'+
       section("小镇新鲜事","around town","#d45d7a",DATA.local,"小镇今天很安静，没有新的本地消息。")+
       '<section class="paper">'+shead("最近的活动","coming up soon","#5f8261")+
